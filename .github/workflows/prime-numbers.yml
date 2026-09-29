@@ -1,0 +1,35 @@
+name: prime-numbers
+
+on:
+  push:
+    paths: ['math/prime-numbers/**', '.github/workflows/prime-numbers.yml']
+  pull_request:
+    paths: ['math/prime-numbers/**', '.github/workflows/prime-numbers.yml']
+
+defaults:
+  run:
+    working-directory: math/prime-numbers
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Syntax check
+        shell: bash
+        run: php -l primes.php && php -l tests/test_primes.php
+      - name: Tests
+        shell: bash
+        run: php tests/test_primes.php
+      - name: Demo prints the article's output
+        shell: bash
+        run: php primes.php | diff --strip-trailing-cr - tests/expected/primes.txt
