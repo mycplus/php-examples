@@ -1,0 +1,48 @@
+name: pdo-mysql
+
+on:
+  push:
+    paths: ['pdo-mysql/**', '.github/workflows/pdo-mysql.yml']
+  pull_request:
+    paths: ['pdo-mysql/**', '.github/workflows/pdo-mysql.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: ${{ matrix.database }}
+        env:
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: shop
+          MARIADB_ROOT_PASSWORD: test
+          MARIADB_DATABASE: shop
+        ports: ['3306:3306']
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+        database: ['mysql:8.4', 'mariadb:11.8']
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USER: root
+      DB_PASSWORD: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql
+          coverage: none
+      - name: Wait for the database
+        run: |
+          for _ in $(seq 60); do
+              php -r 'try { new PDO("mysql:host=127.0.0.1;dbname=shop", "root", "test"); } catch (PDOException) { exit(1); }' && exit 0
+              sleep 1
+          done
+          exit 1
+      - run: php pdo-mysql/tests/run.php
