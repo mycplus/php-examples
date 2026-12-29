@@ -1,0 +1,34 @@
+name: sftp
+
+on:
+  push:
+    paths: ['sftp/**', '.github/workflows/sftp.yml']
+  pull_request:
+    paths: ['sftp/**', '.github/workflows/sftp.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: sftp
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, openssl, sodium
+          coverage: none
+          tools: composer
+      - run: command -v sshd || sudo apt-get install -y openssh-server
+      - run: composer install --no-interaction --no-progress
+      - run: bash tests/run.sh
