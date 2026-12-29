@@ -123,8 +123,17 @@ check('large picture is reduced to 2000 pixels', array_slice(getimagesizefromstr
 
 // Limits: the test server allows 1 MB per file and 3 MB per form
 check('file above upload_max_filesize', str_contains(request('', [['long.pdf', 'application/pdf', $pdf . str_repeat(' ', 1_500_000)]])['body'], 'The file is too large.'));
-$answer = request('', [['long.pdf', 'application/pdf', $pdf . str_repeat(' ', 4_000_000)]]);
-check('form above post_max_size gives a clear message', $answer['status'] === 413 && str_contains($answer['body'], 'All files together'));
+require __DIR__ . '/../src/upload.php';
+$limit = ini_parse_quantity(ini_get('post_max_size'));
+$_SERVER['CONTENT_LENGTH'] = (string) ($limit + 1);
+$above = form_was_too_large();
+$_SERVER['CONTENT_LENGTH'] = (string) $limit;
+check('form above post_max_size is recognised', $above && !form_was_too_large());
+if (PHP_VERSION_ID < 80600) {
+    // Since PHP 8.6 the built-in server refuses such a form itself, so the page never sees it.
+    $answer = request('', [['long.pdf', 'application/pdf', $pdf . str_repeat(' ', 4_000_000)]]);
+    check('form above post_max_size gives a clear message', $answer['status'] === 413 && str_contains($answer['body'], 'All files together'));
+}
 
 echo $failed === 0 ? 'All checks passed' : "$failed failed", PHP_EOL;
 exit($failed === 0 ? 0 : 1);
