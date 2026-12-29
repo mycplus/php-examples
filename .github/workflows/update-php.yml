@@ -24,4 +24,4 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: mbstring
           coverage: none
-      - run: update-php/tests/run.sh php
+      - run: bash update-php/tests/run.sh php
