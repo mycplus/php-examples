@@ -102,7 +102,13 @@ request('', [['<script>alert(1)<x>.png', 'image/png', picture('png')]]);
 check('HTML in the name is escaped', !str_contains(request('')['body'], '<script>alert') && str_contains(request('')['body'], '&lt;script&gt;'));
 check('form without a token is refused', request('', [['a.png', 'image/png', picture('png')]], false)['status'] === 403);
 check('unknown and odd numbers give 404', request('file.php?id=99999')['status'] === 404 && request('file.php?id=abc')['status'] === 404);
-check('the storage folder has no address', request('../storage/' . stored()[0])['status'] === 404);
+
+// Since PHP 8.4 the built-in server answers unknown addresses with index.php, so compare the content.
+$stored = stored()[0];
+$content = file_get_contents(getenv('UPLOAD_FOLDER') . "/$stored");
+$leaks = array_filter(["../files/$stored", "..%2Ffiles/$stored", "files/$stored", "storage/$stored", $stored],
+    fn ($path) => str_contains(request($path)['body'], $content));
+check('no address leads to a stored file', $leaks === []);
 
 // Pictures
 request('', [['phone.jpg', 'image/jpeg', jpeg_segment($jpeg, 0xE1, $exif)]]);
