@@ -1,0 +1,20 @@
+CREATE TABLE users (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(190) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL DEFAULT '',
+    auth_version INT UNSIGNED NOT NULL DEFAULT 1
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE tokens (
+    hash CHAR(64) NOT NULL PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    purpose VARCHAR(20) NOT NULL,
+    expires_at INT UNSIGNED NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE attempts (
+    name CHAR(64) NOT NULL,
+    created_at INT UNSIGNED NOT NULL,
+    KEY ix_attempts (name, created_at)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
