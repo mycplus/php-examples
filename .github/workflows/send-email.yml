@@ -1,0 +1,37 @@
+name: send-email
+
+on:
+  push:
+    paths: ['send-email/**', '.github/workflows/send-email.yml']
+  pull_request:
+    paths: ['send-email/**', '.github/workflows/send-email.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: send-email
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mailpit:
+        image: axllent/mailpit:latest
+        ports: ['1025:1025', '8025:8025']
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, mbstring, openssl, pdo_sqlite
+          coverage: none
+          tools: composer
+      - run: composer install --no-interaction --no-progress
+      - run: php tests/run.php

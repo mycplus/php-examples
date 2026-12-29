@@ -8,6 +8,7 @@ Example code for the PHP articles on [mycplus.com](https://www.mycplus.com/categ
 | --- | --- | --- |
 | [Prime Numbers](math/prime-numbers/) | Trial division up to the square root and the Sieve of Eratosthenes | [![Prime Numbers](https://github.com/mycplus/php-examples/actions/workflows/prime-numbers.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/prime-numbers.yml) |
 | [update-php](update-php) | Check, test and update the PHP version | [![Update PHP](https://github.com/mycplus/php-examples/actions/workflows/update-php.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/update-php.yml) |
+| [send-email](send-email) | Mail with PHPMailer and Symfony Mailer, Microsoft 365, contact form, queue | [![Send email](https://github.com/mycplus/php-examples/actions/workflows/send-email.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/send-email.yml) |
 
 ## License
 
