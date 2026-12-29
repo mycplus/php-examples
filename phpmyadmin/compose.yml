@@ -1,0 +1,21 @@
+# phpMyAdmin at http://localhost:8080, login: root and the password below
+services:
+  database:
+    image: mariadb:11.8
+    environment:
+      MARIADB_ROOT_PASSWORD: change-me
+    volumes:
+      - data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    depends_on:
+      - database
+    environment:
+      PMA_HOST: database
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  data:
