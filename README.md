@@ -14,6 +14,7 @@ Example code for the PHP articles on [mycplus.com](https://www.mycplus.com/categ
 | [login](login) | Login with sessions, password hashing, CSRF tokens, limits and reset links | [![Login](https://github.com/mycplus/php-examples/actions/workflows/login.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/login.yml) |
 | [file-upload](file-upload) | Safe upload of pictures and PDF files, resizing, progress bar, private download | [![File upload](https://github.com/mycplus/php-examples/actions/workflows/file-upload.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/file-upload.yml) |
 | [sftp](sftp) | Exchange files with an SFTP server: fingerprint check, safe uploads, nightly job | [![SFTP](https://github.com/mycplus/php-examples/actions/workflows/sftp.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/sftp.yml) |
+| [ldap](ldap) | Login, groups and search with Active Directory and OpenLDAP | [![LDAP](https://github.com/mycplus/php-examples/actions/workflows/ldap.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/ldap.yml) |
 
 ## License
 

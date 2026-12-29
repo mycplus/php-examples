@@ -1,0 +1,39 @@
+name: ldap
+
+on:
+  push:
+    paths: ['ldap/**', '.github/workflows/ldap.yml']
+  pull_request:
+    paths: ['ldap/**', '.github/workflows/ldap.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ldap, mbstring
+          coverage: none
+      - name: Install the servers
+        run: |
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -yq slapd ldap-utils samba samba-ad-dc samba-ad-provision samba-dsdb-modules samba-vfs-modules winbind python3-samba
+          for service in slapd smbd nmbd winbind samba-ad-dc; do sudo systemctl stop $service || true; done
+          # The profile allows slapd only its own folders, but the tests use a temporary one.
+          sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.slapd || true
+      - name: OpenLDAP
+        run: bash ldap/tests/openldap.sh
+      - name: Active Directory
+        run: |
+          sudo bash ldap/tests/samba-start.sh /tmp/ad
+          bash ldap/tests/active-directory.sh /tmp/ad
