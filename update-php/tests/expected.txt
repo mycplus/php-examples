@@ -1,0 +1,17 @@
+file 7.4 8.0 8.1 8.3 8.5 8.6
+01-curly-offset message stops stops stops stops stops
+02-reserved-word works stops stops stops stops stops
+03-each message stops stops stops stops stops
+04-count-null message stops stops stops stops stops
+05-text-in-sum message stops stops stops stops stops
+06-zero-equals-text works works works works works works
+07-missing-key message message message message message message
+08-null-to-function works works message message message message
+09-dynamic-property works works works message message message
+10-utf8-encode works works works message message message
+11-strftime works works message message message message
+12-nullable-default works works works works message message
+13-old-cast works works works works message message
+14-null-key works works works works message message
+15-old-alias works works works works works message
+16-return-in-finally works works works works works message

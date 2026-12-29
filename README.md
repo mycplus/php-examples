@@ -1,13 +1,15 @@
-# php-examples
+# PHP examples
 
-PHP source code examples accompanying programming tutorials on [MYCPLUS.com](https://www.mycplus.com/). Each example lives in its own directory with its own README, tests and GitHub Actions workflow, so each article's build badge reflects only that article's code.
+Example code for the PHP articles on [mycplus.com](https://www.mycplus.com/category/programming/php/).
 
 ## Examples
 
 | Name | Description | Status |
 | --- | --- | --- |
 | [Prime Numbers](math/prime-numbers/) | Trial division up to the square root and the Sieve of Eratosthenes | [![Prime Numbers](https://github.com/mycplus/php-examples/actions/workflows/prime-numbers.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/prime-numbers.yml) |
+| [update-php](update-php) | Check, test and update the PHP version | [![Update PHP](https://github.com/mycplus/php-examples/actions/workflows/update-php.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/update-php.yml) |
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
