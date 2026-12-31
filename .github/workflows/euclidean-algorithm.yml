@@ -1,0 +1,36 @@
+name: euclidean-algorithm
+
+on:
+  push:
+    paths: ['math/euclidean-algorithm/**', '.github/workflows/euclidean-algorithm.yml']
+  pull_request:
+    paths: ['math/euclidean-algorithm/**', '.github/workflows/euclidean-algorithm.yml']
+
+defaults:
+  run:
+    working-directory: math/euclidean-algorithm
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gmp
+          coverage: none
+      - name: Syntax check
+        shell: bash
+        run: php -l euclid.php && php -l tests/test_euclid.php
+      - name: Tests
+        shell: bash
+        run: php tests/test_euclid.php
+      - name: Demo prints the article's output
+        shell: bash
+        run: php euclid.php | diff --strip-trailing-cr - tests/expected/euclid.txt

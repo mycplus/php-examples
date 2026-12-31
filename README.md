@@ -7,6 +7,7 @@ Example code for the PHP articles on [mycplus.com](https://www.mycplus.com/categ
 | Name | Description | Status |
 | --- | --- | --- |
 | [Prime Numbers](math/prime-numbers/) | Trial division up to the square root and the Sieve of Eratosthenes | [![Prime Numbers](https://github.com/mycplus/php-examples/actions/workflows/prime-numbers.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/prime-numbers.yml) |
+| [Euclidean Algorithm](math/euclidean-algorithm/) | GCD and LCM, the extended Euclidean algorithm and the modular inverse | [![Euclidean Algorithm](https://github.com/mycplus/php-examples/actions/workflows/euclidean-algorithm.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/euclidean-algorithm.yml) |
 | [update-php](update-php) | Check, test and update the PHP version | [![Update PHP](https://github.com/mycplus/php-examples/actions/workflows/update-php.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/update-php.yml) |
 | [send-email](send-email) | Mail with PHPMailer and Symfony Mailer, Microsoft 365, contact form, queue | [![Send email](https://github.com/mycplus/php-examples/actions/workflows/send-email.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/send-email.yml) |
 | [pdo-mysql](pdo-mysql) | PDO with MySQL and MariaDB: queries, SQL injection, transactions, table structure | [![PDO and MySQL](https://github.com/mycplus/php-examples/actions/workflows/pdo-mysql.yml/badge.svg)](https://github.com/mycplus/php-examples/actions/workflows/pdo-mysql.yml) |
