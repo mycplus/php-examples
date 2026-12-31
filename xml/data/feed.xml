@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Tea &amp; Coffee</title>
+    <item>
+      <title>Green tea, 100 g</title>
+      <link>https://shop.example.com/green-tea</link>
+      <g:id>T-100</g:id>
+      <g:price>4.90 EUR</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:additional_image_link>https://shop.example.com/green-tea-2.jpg</g:additional_image_link>
+      <g:additional_image_link>https://shop.example.com/green-tea-3.jpg</g:additional_image_link>
+    </item>
+    <item>
+      <title><![CDATA[Café crème <strong>]]></title>
+      <link>https://shop.example.com/cafe-creme</link>
+      <g:id>C-200</g:id>
+      <g:price>7.50 EUR</g:price>
+      <g:availability>out_of_stock</g:availability>
+    </item>
+  </channel>
+</rss>

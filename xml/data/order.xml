@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<order number="2026-1187" date="2026-12-30">
+  <customer vip="yes">
+    <name>Omar Khalil</name>
+    <delivery-address>12 King Street, London</delivery-address>
+  </customer>
+  <item sku="T-100" quantity="2"><name>Green tea</name><price currency="EUR">4.90</price></item>
+  <item sku="C-200" quantity="1"><name>Café crème</name><price currency="EUR">7.50</price></item>
+</order>
