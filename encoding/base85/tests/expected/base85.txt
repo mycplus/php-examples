@@ -1,0 +1,26 @@
+ascii85  6=FqH3&MgmF!,O@@;Ka4
+z85      lsB}Di5I*)B0bKvvqG:j
+git      LSb`dI5i+?b0BkVVQg$J
+
+One group, the word Base:
+number   1113682789
+digits   21 28 37 80 39
+ascii85  6=FqH
+
+Short groups:
+B        63
+Ba       6=B
+Bas      6=Fp
+Base     6=FqH
+
+Four zero bytes:
+ascii85  z
+z85      00000
+git      00000
+
+Back again:
+Base85 is small.
+6=Fq     Bas
+6=Fqv    not valid
+s8W-"    not valid
+6=FqH3   not valid

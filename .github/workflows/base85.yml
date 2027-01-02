@@ -1,0 +1,35 @@
+name: base85
+
+on:
+  push:
+    paths: ['encoding/base85/**', '.github/workflows/base85.yml']
+  pull_request:
+    paths: ['encoding/base85/**', '.github/workflows/base85.yml']
+
+defaults:
+  run:
+    working-directory: encoding/base85
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Syntax check
+        shell: bash
+        run: php -l base85.php && php -l demo.php && php -l tests/test_base85.php
+      - name: Tests
+        shell: bash
+        run: php tests/test_base85.php
+      - name: Demo prints the article's output
+        shell: bash
+        run: php demo.php | diff --strip-trailing-cr - tests/expected/base85.txt
